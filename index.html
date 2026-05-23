@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Claude Empreendedor — Colégio Elo</title>
+<style>
+  :root {
+    --bg: #0d0f1a;
+    --card: #13152a;
+    --card2: #1a1d35;
+    --border: #2a2d50;
+    --accent: #7c6af7;
+    --accent2: #f05d8e;
+    --accent3: #2ec4b6;
+    --accent4: #f9c74f;
+    --text: #e8eaf6;
+    --muted: #8b8fb3;
+    --success: #4caf84;
+    --radius: 16px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ——— NAV ——— */
+  nav {
+    background: rgba(13,15,26,0.95);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 14px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .nav-logo { display: flex; align-items: center; gap: 10px; }
+  .nav-logo .logo-icon {
+    width: 36px; height: 36px; border-radius: 10px;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+  }
+  .nav-logo span { font-weight: 700; font-size: 17px; }
+  .nav-logo small { color: var(--accent); font-size: 11px; display: block; }
+  .xp-bar-nav {
+    display: flex; align-items: center; gap: 10px;
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 30px; padding: 6px 14px;
+  }
+  .xp-bar-nav .star { color: var(--accent4); font-size: 16px; }
+  .xp-num { font-weight: 700; color: var(--accent4); font-size: 15px; }
+  .xp-label { color: var(--muted); font-size: 12px; }
+
+  /* ——— HERO ——— */
+  .hero {
+    text-align: center;
+    padding: 70px 24px 50px;
+    background: radial-gradient(ellipse at 50% 0%, rgba(124,106,247,0.18) 0%, transparent 70%);
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: rgba(124,106,247,0.15); border: 1px solid rgba(124,106,247,0.35);
+    color: var(--accent); border-radius: 30px; padding: 5px 14px;
+    font-size: 12px; font-weight: 600; letter-spacing: .5px;
+    margin-bottom: 22px; text-transform: uppercase;
+  }
+  .hero h1 {
+    font-size: clamp(28px, 5vw, 52px);
+    font-weight: 800; line-height: 1.15;
+    margin-bottom: 18px;
+    background: linear-gradient(135deg, #fff 30%, var(--accent) 60%, var(--accent2));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .hero p {
+    color: var(--muted); font-size: 17px; max-width: 540px;
+    margin: 0 auto 36px; line-height: 1.6;
+  }
+  .hero-cta {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    color: #fff; font-weight: 700; font-size: 16px;
+    border: none; border-radius: 14px; padding: 14px 32px;
+    cursor: pointer; transition: transform .2s, box-shadow .2s;
+    box-shadow: 0 8px 28px rgba(124,106,247,0.35);
+  }
+  .hero-cta:hover { transform: translateY(-3px); box-shadow: 0 12px 36px rgba(124,106,247,0.5); }
+
+  /* ——— PROGRESS ——— */
+  .progress-section {
+    max-width: 860px; margin: 0 auto 50px;
+    padding: 0 24px;
+  }
+  .progress-title { font-size: 13px; color: var(--muted); margin-bottom: 10px; text-transform: uppercase; letter-spacing: .5px; }
+  .progress-track {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 30px; height: 12px; position: relative; overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%; border-radius: 30px;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    transition: width .6s ease;
+  }
+  .module-dots {
+    display: flex; gap: 10px; margin-top: 14px; flex-wrap: wrap;
+  }
+  .mod-dot {
+    display: flex; align-items: center; gap: 6px;
+    font-size: 12px; color: var(--muted);
+  }
+  .dot {
+    width: 10px; height: 10px; border-radius: 50%;
+    background: var(--border); transition: background .3s;
+  }
+  .dot.done { background: var(--success); }
+  .dot.active { background: var(--accent); box-shadow: 0 0 8px var(--accent); }
+
+  /* ——— MODULES GRID ——— */
+  .modules-section {
+    max-width: 1100px; margin: 0 auto;
+    padding: 0 24px 60px;
+  }
+  .section-label {
+    font-size: 12px; color: var(--accent); font-weight: 700;
+    text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px;
+  }
+  .section-title { font-size: 26px; font-weight: 800; margin-bottom: 28px; }
+
+  .modules-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 20px;
+  }
+
+  .module-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px;
+    cursor: pointer;
+    transition: transform .2s, border-color .2s, box-shadow .2s;
+    position: relative;
+    overflow: hidden;
+  }
+  .module-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: var(--card-accent, var(--accent));
+    border-radius: var(--radius) var(--radius) 0 0;
+  }
+  .module-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--card-accent, var(--accent));
+    box-shadow: 0 12px 32px rgba(0,0,0,0.4);
+  }
+  .module-card.locked { opacity: 0.55; cursor: not-allowed; }
+  .module-card.completed { border-color: var(--success); }
+  .module-card.completed::before { background: var(--success); }
+
+  .mod-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+  .mod-icon {
+    width: 46px; height: 46px; border-radius: 12px;
+    background: rgba(124,106,247,0.15);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px;
+  }
+  .mod-badge {
+    font-size: 11px; font-weight: 600; padding: 3px 10px;
+    border-radius: 20px; border: 1px solid var(--border); color: var(--muted);
+  }
+  .mod-badge.done { background: rgba(76,175,132,0.15); border-color: var(--success); color: var(--success); }
+  .mod-badge.active { background: rgba(124,106,247,0.15); border-color: var(--accent); color: var(--accent); }
+  .mod-num { font-size: 11px; color: var(--muted); margin-bottom: 4px; }
+  .mod-title { font-size: 17px; font-weight: 700; margin-bottom: 8px; }
+  .mod-desc { font-size: 13px; color: var(--muted); line-height: 1.5; margin-bottom: 16px; }
+  .mod-footer { display: flex; align-items: center; justify-content: space-between; }
+  .mod-xp {
+    display: flex; align-items: center; gap: 5px;
+    font-size: 12px; color: var(--accent4); font-weight: 700;
+  }
+  .mod-time { font-size: 12px; color: var(--muted); }
+
+  /* ——— MODAL ——— */
+  .modal-overlay {
+    position: fixed; inset: 0;
+    background: rgba(0,0,0,0.8); backdrop-filter: blur(8px);
+    z-index: 200; display: flex; align-items: center; justify-content: center;
+    padding: 16px;
+    opacity: 0; pointer-events: none; transition: opacity .3s;
+  }
+  .modal-overlay.open { opacity: 1; pointer-events: all; }
+  .modal {
+    background: var(--card2);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    max-width: 720px; width: 100%;
+    max-height: 88vh; overflow-y: auto;
+    padding: 32px;
+    transform: translateY(20px); transition: transform .3s;
+  }
+  .modal-overlay.open .modal { transform: translateY(0); }
+  .modal-top { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 24px; }
+  .modal-close {
+    background: var(--card); border: 1px solid var(--border); color: var(--muted);
+    width: 34px; height: 34px; border-radius: 10px; cursor: pointer;
+    font-size: 16px; display: flex; align-items: center; justify-content: center;
+    transition: color .2s;
+  }
+  .modal-close:hover { color: var(--text); }
+  .modal-icon { font-size: 36px; margin-bottom: 10px; }
+  .modal-tag { font-size: 11px; color: var(--accent); text-transform: uppercase; letter-spacing: .5px; font-weight: 700; margin-bottom: 6px; }
+  .modal-title { font-size: 22px; font-weight: 800; margin-bottom: 6px; }
+  .modal-sub { font-size: 14px; color: var(--muted); }
+
+  .lesson-block { margin-bottom: 24px; }
+  .lesson-block h3 { font-size: 15px; font-weight: 700; margin-bottom: 10px; color: var(--accent3); }
+  .lesson-block p { font-size: 14px; color: var(--muted); line-height: 1.7; }
+
+  .prompt-box {
+    background: #0a0b14; border: 1px solid var(--border);
+    border-radius: 12px; padding: 16px;
+    font-family: 'Courier New', monospace; font-size: 13px;
+    color: #a8edbe; line-height: 1.6;
+    position: relative; margin: 10px 0;
+  }
+  .prompt-box .label {
+    font-size: 10px; font-weight: 700; letter-spacing: 1px;
+    color: var(--muted); text-transform: uppercase; margin-bottom: 8px;
+    font-family: inherit;
+  }
+  .copy-btn {
+    position: absolute; top: 10px; right: 10px;
+    background: var(--card2); border: 1px solid var(--border);
+    color: var(--muted); font-size: 11px; padding: 4px 10px;
+    border-radius: 6px; cursor: pointer; transition: color .2s, border-color .2s;
+  }
+  .copy-btn:hover { color: var(--accent); border-color: var(--accent); }
+
+  .tip-box {
+    background: rgba(46,196,182,0.08); border: 1px solid rgba(46,196,182,0.25);
+    border-radius: 12px; padding: 14px 16px;
+    font-size: 13px; color: var(--accent3); line-height: 1.6;
+    margin: 10px 0;
+  }
+  .tip-box strong { color: #fff; }
+
+  .app-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 10px 0; }
+  .app-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 12px; padding: 14px;
+    transition: border-color .2s;
+  }
+  .app-card:hover { border-color: var(--accent); }
+  .app-card .app-emoji { font-size: 24px; margin-bottom: 6px; }
+  .app-card h4 { font-size: 13px; font-weight: 700; margin-bottom: 4px; }
+  .app-card p { font-size: 12px; color: var(--muted); line-height: 1.4; }
+
+  .quiz-section { margin: 20px 0; }
+  .quiz-q { font-size: 15px; font-weight: 700; margin-bottom: 14px; }
+  .quiz-options { display: flex; flex-direction: column; gap: 8px; }
+  .quiz-opt {
+    background: var(--card); border: 2px solid var(--border);
+    border-radius: 10px; padding: 12px 16px;
+    cursor: pointer; font-size: 14px; transition: all .2s;
+    text-align: left;
+  }
+  .quiz-opt:hover { border-color: var(--accent); background: rgba(124,106,247,0.08); }
+  .quiz-opt.correct { border-color: var(--success); background: rgba(76,175,132,0.1); color: var(--success); }
+  .quiz-opt.wrong { border-color: var(--accent2); background: rgba(240,93,142,0.1); color: var(--accent2); }
+
+  .modal-footer {
+    margin-top: 28px; padding-top: 20px;
+    border-top: 1px solid var(--border);
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .complete-btn {
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    color: #fff; font-weight: 700; font-size: 14px;
+    border: none; border-radius: 12px; padding: 12px 28px;
+    cursor: pointer; transition: transform .2s, box-shadow .2s;
+  }
+  .complete-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(124,106,247,0.4); }
+  .complete-btn:disabled { opacity: 0.4; cursor: not-allowed; transform: none; box-shadow: none; }
+  .xp-reward { display: flex; align-items: center; gap: 6px; color: var(--accent4); font-weight: 700; }
+
+  /* ——— APPS INSPIRATION ——— */
+  .inspo-section {
+    max-width: 1100px; margin: 0 auto;
+    padding: 0 24px 70px;
+  }
+  .inspo-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 18px;
+  }
+  .inspo-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 22px;
+    transition: transform .2s, border-color .2s;
+  }
+  .inspo-card:hover { transform: translateY(-4px); border-color: var(--card-accent, var(--accent)); }
+  .inspo-top { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+  .inspo-logo {
+    width: 42px; height: 42px; border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px;
+  }
+  .inspo-name { font-size: 15px; font-weight: 700; }
+  .inspo-tag {
+    font-size: 10px; padding: 2px 8px; border-radius: 20px;
+    font-weight: 600; text-transform: uppercase;
+    background: rgba(124,106,247,0.15); color: var(--accent);
+    display: inline-block; margin-top: 2px;
+  }
+  .inspo-desc { font-size: 13px; color: var(--muted); line-height: 1.5; margin-bottom: 12px; }
+  .inspo-prompt {
+    background: #0a0b14; border: 1px solid var(--border);
+    border-radius: 8px; padding: 10px 12px;
+    font-size: 11px; color: #a8edbe; font-family: monospace; line-height: 1.5;
+  }
+
+  /* ——— TOAST ——— */
+  .toast {
+    position: fixed; bottom: 28px; right: 28px;
+    background: var(--card2); border: 1px solid var(--success);
+    border-radius: 14px; padding: 14px 20px;
+    color: var(--success); font-weight: 600; font-size: 14px;
+    z-index: 500; display: flex; align-items: center; gap: 10px;
+    transform: translateY(80px); opacity: 0;
+    transition: all .4s cubic-bezier(.17,.67,.35,1.3);
+    box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+  }
+  .toast.show { transform: translateY(0); opacity: 1; }
+
+  /* ——— STEPS ——— */
+  .steps {
+    max-width: 860px; margin: 0 auto 60px;
+    padding: 0 24px;
+  }
+  .step-list { display: flex; flex-direction: column; gap: 0; }
+  .step {
+    display: flex; gap: 18px; position: relative;
+    padding-bottom: 28px;
+  }
+  .step:last-child { padding-bottom: 0; }
+  .step-line {
+    position: absolute; left: 17px; top: 38px; bottom: 0;
+    width: 2px; background: var(--border);
+  }
+  .step:last-child .step-line { display: none; }
+  .step-num {
+    flex-shrink: 0; width: 36px; height: 36px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 800; font-size: 14px; color: #fff;
+    position: relative; z-index: 1;
+  }
+  .step-content { padding-top: 6px; }
+  .step-content h4 { font-size: 15px; font-weight: 700; margin-bottom: 4px; }
+  .step-content p { font-size: 13px; color: var(--muted); line-height: 1.5; }
+
+  /* ——— FOOTER ——— */
+  footer {
+    border-top: 1px solid var(--border);
+    text-align: center; padding: 28px 24px;
+    color: var(--muted); font-size: 13px;
+  }
+  footer strong { color: var(--accent); }
+
+  /* ——— SCROLLBAR ——— */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+
+  @media (max-width: 600px) {
+    .app-grid { grid-template-columns: 1fr; }
+    .modal { padding: 20px; }
+    nav { padding: 12px 16px; }
+    .xp-label { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+    <div class="logo-icon">🤖</div>
+    <div>
+      <span>Claude Empreendedor</span>
+      <small>Colégio Elo</small>
+    </div>
+  </div>
+  <div class="xp-bar-nav">
+    <span class="star">⭐</span>
+    <span class="xp-num" id="xp-display">0</span>
+    <span class="xp-label">XP</span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-badge">🚀 Inteligência Artificial + Empreendedorismo</div>
+  <h1>Aprenda a criar<br>aplicativos com Claude</h1>
+  <p>Do zero ao seu primeiro app. Aprenda a usar IA para transformar suas ideias em negócios reais — sem precisar saber programar.</p>
+  <button class="hero-cta" onclick="scrollToModules()">
+    ▶ Começar Agora
+  </button>
+</section>
+
+<!-- PROGRESS -->
+<div class="progress-section">
+  <div class="progress-title">Seu progresso — 0 de 5 módulos concluídos</div>
+  <div class="progress-track">
+    <div class="progress-fill" id="progress-fill" style="width:0%"></div>
+  </div>
+  <div class="module-dots" id="module-dots"></div>
+</div>
+
+<!-- MÓDULOS -->
+<section class="modules-section" id="modules">
+  <div class="section-label">📚 Trilha de aprendizado</div>
+  <div class="section-title">Módulos do Curso</div>
+  <div class="modules-grid" id="modules-grid"></div>
+</section>
+
+<!-- COMO FUNCIONA -->
+<section class="steps">
+  <div class="section-label">⚡ Fluxo de trabalho</div>
+  <div class="section-title">Como criar um app com Claude em 5 passos</div>
+  <div class="step-list">
+    <div class="step">
+      <div class="step-num">1</div>
+      <div class="step-line"></div>
+      <div class="step-content">
+        <h4>Tenha uma ideia de negócio</h4>
+        <p>Pense em um problema real que você ou pessoas ao redor enfrentam. Ex: organizar tarefas da escola, vender produtos, marcar horários...</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <div class="step-line"></div>
+      <div class="step-content">
+        <h4>Descreva o app para o Claude</h4>
+        <p>Explique em detalhes o que o app deve fazer. Quanto mais específico você for, melhor o resultado. Use o template de prompt que você vai aprender aqui.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <div class="step-line"></div>
+      <div class="step-content">
+        <h4>Revise e peça melhorias</h4>
+        <p>O Claude vai gerar o app. Teste, identifique o que falta e peça ajustes: "Adicione uma cor diferente no botão", "Coloque um campo de email"...</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">4</div>
+      <div class="step-line"></div>
+      <div class="step-content">
+        <h4>Publique seu app</h4>
+        <p>Use ferramentas como Netlify, Vercel ou GitHub Pages para colocar seu app online de graça. O Claude pode explicar como fazer isso também!</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">5</div>
+      <div class="step-line"></div>
+      <div class="step-content">
+        <h4>Itere e escale</h4>
+        <p>Colete feedback dos usuários, adicione novas funcionalidades com o Claude, monetize sua solução e transforme em um negócio de verdade!</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INSPIRAÇÕES -->
+<section class="inspo-section">
+  <div class="section-label">💡 Casos reais</div>
+  <div class="section-title">Apps criados ou inspirados no Claude</div>
+  <div class="inspo-grid" id="inspo-grid"></div>
+</section>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modal-overlay" onclick="handleOverlayClick(event)">
+  <div class="modal" id="modal">
+    <div class="modal-top">
+      <div>
+        <div class="modal-icon" id="modal-icon"></div>
+        <div class="modal-tag" id="modal-tag"></div>
+        <div class="modal-title" id="modal-title"></div>
+        <div class="modal-sub" id="modal-sub"></div>
+      </div>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div id="modal-body"></div>
+    <div class="modal-footer">
+      <div class="xp-reward" id="modal-xp"></div>
+      <button class="complete-btn" id="complete-btn" onclick="completeModule()">
+        ✅ Concluir Módulo
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<footer>
+  Criado com ❤️ para o <strong>Colégio Elo</strong> · Powered by Claude (Anthropic) · Use com criatividade e responsabilidade!
+</footer>
+
+<script>
+const modules = [
+  {
+    id: 0,
+    icon: "🤖",
+    num: "Módulo 01",
+    title: "O que é Claude e IA?",
+    desc: "Entenda o que é Inteligência Artificial, como o Claude funciona e por que ele é diferente de uma pesquisa no Google.",
+    color: "#7c6af7",
+    time: "15 min",
+    xp: 50,
+    locked: false,
+    content: {
+      tag: "Introdução",
+      sub: "O ponto de partida de tudo",
+      lessons: [
+        { heading: "🧠 O que é Inteligência Artificial?", text: "IA é um software capaz de aprender padrões a partir de enormes quantidades de texto e dados. Ao contrário de um programa comum que segue regras fixas, a IA aprende a fazer conexões — como um cérebro que leu milhões de livros e consegue conversar sobre qualquer assunto." },
+        { heading: "⚡ Por que o Claude é especial?", text: "Claude (criado pela Anthropic) é treinado para ser útil, honesto e seguro. Ele consegue escrever código, criar apps, analisar documentos, responder dúvidas complexas e muito mais — tudo em português. É como ter um assistente genial disponível 24h." },
+        { heading: "🔍 Claude vs Google: qual a diferença?", text: "O Google busca páginas que outras pessoas criaram. O Claude cria respostas novas, contextualizadas para a sua pergunta. Se você perguntar 'como fazer um app de vendas para minha escola', o Claude vai criar o app — o Google só vai mostrar artigos." }
+      ],
+      prompt: { label: "✨ Teste agora no claude.ai:", text: "Me explique o que é inteligência artificial como se eu tivesse 15 anos. Dê 3 exemplos de como ela pode me ajudar no meu dia a dia como estudante." },
+      tip: "<strong>Dica:</strong> Acesse <strong>claude.ai</strong> gratuitamente. Você pode fazer login com e-mail, Google ou Apple.",
+      quiz: { q: "Qual a principal vantagem do Claude em relação a uma busca no Google?", opts: ["Mostra mais sites ao mesmo tempo", "Cria respostas personalizadas e pode escrever código", "Tem mais propaganda", "É mais rápido para abrir"], correct: 1 }
+    }
+  },
+  {
+    id: 1,
+    icon: "💬",
+    num: "Módulo 02",
+    title: "A Arte do Prompt Perfeito",
+    desc: "Aprenda a 'conversar' com Claude de forma eficiente. Um bom prompt é a diferença entre um app medíocre e um produto incrível.",
+    color: "#f05d8e",
+    time: "20 min",
+    xp: 75,
+    locked: false,
+    content: {
+      tag: "Técnica essencial",
+      sub: "Quem pergunta bem, recebe bem",
+      lessons: [
+        { heading: "📝 O que é um Prompt?", text: "Prompt é o texto que você escreve para o Claude. É como dar uma instrução a um funcionário. Quanto mais clara e detalhada a instrução, melhor o resultado. Um prompt ruim gera respostas genéricas. Um prompt excelente gera resultados profissionais." },
+        { heading: "🏗️ A Fórmula do Prompt Poderoso", text: "Use sempre esta estrutura: (1) Contexto — quem você é e qual é a situação; (2) Tarefa — o que exatamente você quer que o Claude faça; (3) Formato — como você quer receber a resposta; (4) Restrições — o que deve e não deve aparecer." },
+        { heading: "🔄 Itere sempre!", text: "Raramente o primeiro resultado é perfeito. O segredo dos bons usuários de IA é continuar a conversa: 'Mude a cor para azul', 'Adicione validação de email', 'Deixe mais simples para celular'. Claude se adapta!" }
+      ],
+      prompts: [
+        { label: "❌ Prompt ruim:", text: "cria um app", color: "#f05d8e" },
+        { label: "✅ Prompt excelente:", text: "Você é um desenvolvedor web especialista.\n\nCrie um app HTML/CSS/JS completo para gerenciar tarefas de uma turma escolar. O app deve:\n- Ter um formulário para adicionar tarefas com nome, disciplina e data de entrega\n- Listar todas as tarefas com cores diferentes por disciplina\n- Permitir marcar tarefas como concluídas\n- Mostrar um contador de tarefas pendentes\n\nUse um design moderno escuro com cores vibrantes. Tudo em português.", color: "#4caf84" }
+      ],
+      tip: "<strong>Regra de ouro:</strong> Se você não saberia explicar a tarefa para um colega em detalhes, o Claude também não vai entender. Seja específico!",
+      quiz: { q: "Qual elemento NÃO é essencial em um bom prompt?", opts: ["Contexto (quem você é)", "Tarefa clara e detalhada", "Rimar as frases", "Formato esperado da resposta"], correct: 2 }
+    }
+  },
+  {
+    id: 2,
+    icon: "🛠️",
+    num: "Módulo 03",
+    title: "Criando seu Primeiro App",
+    desc: "Hands-on! Vamos criar um app real do zero usando Claude. Você vai ver como é rápido transformar uma ideia em software.",
+    color: "#2ec4b6",
+    time: "30 min",
+    xp: 100,
+    locked: false,
+    content: {
+      tag: "Prática",
+      sub: "Hora de colocar a mão na massa",
+      lessons: [
+        { heading: "⚙️ Seu kit de ferramentas", text: "Você precisa de: (1) Conta no claude.ai (gratuita); (2) Navegador moderno (Chrome ou Firefox); (3) Bloco de notas ou VS Code para salvar o código gerado. É isso — zero custo!" },
+        { heading: "📱 Tipos de apps que você pode criar", text: "Com Claude você pode criar: Sites completos (HTML/CSS/JS), Apps de gerenciamento, Calculadoras e ferramentas, Landing pages para vender produtos, Sistemas de agendamento, Portfólios profissionais, e muito mais — tudo sem saber programar!" },
+        { heading: "💾 Como salvar seu app", text: "Copie o código que o Claude gerou. Abra o Bloco de Notas, cole o código e salve como 'meuapp.html'. Clique duas vezes no arquivo para abrir no navegador. Pronto — seu app está funcionando!" }
+      ],
+      prompt: { label: "🚀 Prompt para criar um app de vendas escolar:", text: "Crie um app HTML completo e bonito para gerenciar vendas de uma cantina escolar.\n\nFuncionalidades:\n- Cadastro de produtos com nome, preço e quantidade\n- Sistema de venda: selecionar produto + quantidade = total\n- Histórico das últimas vendas do dia\n- Total arrecadado no dia\n\nDesign:\n- Tema verde e branco (cores escolares)\n- Responsivo (funcionar bem no celular)\n- Ícones usando emojis\n- Fonte grande e legível\n\nTudo em um único arquivo HTML. Código limpo e comentado em português." },
+      tip: "<strong>Próximo passo:</strong> Depois de receber o código, peça: 'Agora adicione a funcionalidade de exportar as vendas em PDF'. Cada pedido adiciona uma camada nova!",
+      apps: [
+        { emoji: "🛒", name: "Loja da Turma", desc: "Venda produtos da turma online com pagamento via PIX" },
+        { emoji: "📅", name: "Agenda de Provas", desc: "Organize as provas de todas as disciplinas com lembretes" },
+        { emoji: "💰", name: "Controle de Mesada", desc: "Gerencie receitas e gastos pessoais" },
+        { emoji: "🍕", name: "Cardápio Digital", desc: "App para a cantina da escola exibir o menu do dia" }
+      ],
+      quiz: { q: "Para salvar e testar um app criado pelo Claude, você precisa de:", opts: ["Um servidor pago na nuvem", "Salvar como .html e abrir no navegador", "Instalar um programa especial", "Saber programar em Python"], correct: 1 }
+    }
+  },
+  {
+    id: 3,
+    icon: "💡",
+    num: "Módulo 04",
+    title: "Ideias de Negócio com IA",
+    desc: "Descubra 10 modelos de negócios reais que você pode começar ainda esse mês usando Claude como seu sócio tecnológico.",
+    color: "#f9c74f",
+    time: "25 min",
+    xp: 100,
+    locked: false,
+    content: {
+      tag: "Empreendedorismo",
+      sub: "Do app para o dinheiro",
+      lessons: [
+        { heading: "🏆 Por que agora é o melhor momento?", text: "Pela primeira vez na história, uma pessoa de 15 anos sem experiência em programação pode criar um software profissional em horas. Quem aprender a usar IA hoje estará anos à frente de quem esperar. O mercado de apps mobile vale trilhões — e está aberto para você." },
+        { heading: "💰 Modelos de monetização", text: "Como ganhar dinheiro com seu app: (1) Cobrança mensal (assinatura); (2) Taxa por transação (ex: 2% das vendas); (3) Versão grátis + funcionalidades pagas; (4) Vender o app pronto para empresas; (5) Criar apps para clientes (freelance com IA)." },
+        { heading: "🎯 Valide antes de construir", text: "Antes de criar o app completo, valide a ideia! Use o Claude para criar uma landing page de 'lista de espera' e divulgue no grupo da escola. Se 10 pessoas se cadastrarem, a ideia tem demanda. Isso economiza semanas de trabalho." }
+      ],
+      prompt: { label: "💼 Peça ao Claude para validar sua ideia:", text: "Tenho 16 anos e quero criar um app para [DESCREVA SUA IDEIA].\n\nMe ajude com:\n1. Análise do potencial de mercado (quem pagaria por isso?)\n2. 3 concorrentes que já existem e como me diferenciar\n3. Estratégia de preço para começar\n4. Um plano de ação de 30 dias para lançar\n5. Riscos principais e como evitá-los\n\nSeja objetivo e prático para um empreendedor iniciante." },
+      tip: "<strong>Ideia validada?</strong> Volte para o Módulo 3 e crie o MVP (versão mínima) com Claude. Um MVP resolve apenas o problema principal — sem extras. Lance rápido!",
+      apps: [
+        { emoji: "📸", name: "Portfolio Fotográfico", desc: "App para fotógrafos da escola exibirem e venderem fotos" },
+        { emoji: "📚", name: "Banco de Resumos", desc: "Plataforma paga de resumos de matérias por alunos top" },
+        { emoji: "🎮", name: "Quiz Educativo", desc: "App de quiz gamificado para revisão de provas" },
+        { emoji: "🌱", name: "Feira de Orgânicos", desc: "Marketplace para vender produtos de horta escolar" }
+      ],
+      quiz: { q: "O que é um 'MVP' no contexto de criação de apps?", opts: ["Um app cheio de funcionalidades avançadas", "O app mais perfeito possível antes de lançar", "Versão mínima que resolve apenas o problema principal", "Um app que não precisa de usuários"], correct: 2 }
+    }
+  },
+  {
+    id: 4,
+    icon: "🛡️",
+    num: "Módulo 05",
+    title: "IA com Ética e Responsabilidade",
+    desc: "Aprenda a usar IA de forma responsável: o que é verdadeiro, o que é fabricado, e como citar fontes de IA nos seus trabalhos.",
+    color: "#4caf84",
+    time: "15 min",
+    xp: 75,
+    locked: false,
+    content: {
+      tag: "Ética & IA",
+      sub: "Poder com responsabilidade",
+      lessons: [
+        { heading: "⚠️ IA pode errar (e mente com confiança)", text: "Claude pode 'alucinar': gerar informações convincentes mas falsas. Sempre verifique dados, datas e fatos importantes em fontes confiáveis (G1, sites governamentais, Wikipedia). Nunca entregue um trabalho escolar apenas com o que a IA gerou — revise sempre." },
+        { heading: "📋 Como citar IA em trabalhos", text: "Nas escolas brasileiras ainda está sendo definido como citar IA. A prática recomendada é: mencionar que usou Claude como auxílio, descrever o que foi gerado pela IA e o que foi seu, e sempre revisar e adicionar seu próprio pensamento crítico. Pergunte ao seu professor qual é a política da escola." },
+        { heading: "🔒 Privacidade: o que NÃO compartilhar", text: "Nunca coloque no Claude: senhas, dados bancários, RG/CPF, endereço completo, fotos íntimas, dados de terceiros sem permissão. O Claude não deve ser usado para criar conteúdo falso sobre pessoas reais, bullying ou qualquer forma de abuso." }
+      ],
+      prompt: { label: "✅ Prompt para verificar uma informação:", text: "Você afirmou que [COLOQUE A INFORMAÇÃO AQUI]. Quais são as fontes confiáveis que confirmam isso? Existe alguma controvérsia ou informação contrária sobre esse tema? Liste no máximo 3 fontes que eu possa verificar online." },
+      tip: "<strong>Regra prática:</strong> Use Claude como um rascunho inteligente. Sempre leia, edite e adicione sua própria voz antes de entregar qualquer trabalho ou publicar qualquer conteúdo.",
+      quiz: { q: "O que é 'alucinação' no contexto de IA?", opts: ["Quando a IA fica devagar", "Quando a IA gera informações falsas com aparência de verdadeiras", "Quando o app não abre", "Quando o Claude responde em inglês"], correct: 1 }
+    }
+  }
+];
+
+const inspoApps = [
+  { logo: "📝", name: "Notion AI", tag: "Produtividade", desc: "Ferramenta de notas que usa IA para resumir textos, criar planos de projeto e melhorar escrita — estudantes usam para organizar estudos.", prompt: '"Crie um template de planejamento semanal para estudantes do ensino médio com seções de matérias, tarefas e metas"', color: "#7c6af7" },
+  { logo: "🎨", name: "Canva IA", tag: "Design", desc: "A plataforma de design integrou IA para gerar apresentações, posts e logos a partir de uma descrição em texto simples.", prompt: '"Crie uma apresentação visual de 5 slides sobre sustentabilidade para uma feira escolar, tema verde e moderno"', color: "#f05d8e" },
+  { logo: "🧑‍💻", name: "Replit AI", tag: "Programação", desc: "Ambiente de programação online que usa IA para escrever, explicar e corrigir código em tempo real — ideal para iniciantes.", prompt: '"Crie um jogo da memória em JavaScript com cartas de vocabulário em inglês para estudantes do ensino médio"', color: "#2ec4b6" },
+  { logo: "📊", name: "Gamma App", tag: "Apresentações", desc: "Gera apresentações profissionais completas a partir de um único prompt. Muito usado por estudantes para trabalhos escolares.", prompt: '"Crie uma apresentação sobre a Revolução Industrial com dados históricos, imagens descritivas e conclusões para turma do 9º ano"', color: "#f9c74f" },
+  { logo: "🤖", name: "Claude Artifacts", tag: "Apps direto na IA", desc: "Recurso do próprio Claude que gera apps web interativos dentro do chat — você vê o resultado funcionando sem precisar copiar código.", prompt: '"Crie um app interativo de calculadora de IMC para adolescentes com gráfico de resultado e dicas de saúde"', color: "#4caf84" },
+  { logo: "📱", name: "Pocketbase + Claude", tag: "Banco de dados", desc: "Combinação usada por empreendedores para criar apps completos com banco de dados real. Claude gera o código e o Pocketbase guarda os dados.", prompt: '"Crie um sistema de cadastro de alunos para uma escola de dança com nome, turma, contato e histórico de pagamentos"', color: "#ff6b35" }
+];
+
+let xp = 0;
+let completed = new Set();
+let currentModule = null;
+let quizAnswered = false;
+let quizCorrect = false;
+
+function init() {
+  renderModules();
+  renderInspo();
+  renderDots();
+  updateXP(0);
+}
+
+function renderModules() {
+  const grid = document.getElementById('modules-grid');
+  grid.innerHTML = modules.map(m => {
+    const isDone = completed.has(m.id);
+    return `<div class="module-card ${isDone ? 'completed' : ''}" style="--card-accent:${m.color}" onclick="openModule(${m.id})">
+      <div class="mod-header">
+        <div class="mod-icon" style="background:${m.color}22">${m.icon}</div>
+        <div class="mod-badge ${isDone ? 'done' : 'active'}">${isDone ? '✓ Concluído' : 'Disponível'}</div>
+      </div>
+      <div class="mod-num">${m.num}</div>
+      <div class="mod-title">${m.title}</div>
+      <div class="mod-desc">${m.desc}</div>
+      <div class="mod-footer">
+        <div class="mod-xp">⭐ ${m.xp} XP</div>
+        <div class="mod-time">⏱ ${m.time}</div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function renderDots() {
+  const container = document.getElementById('module-dots');
+  container.innerHTML = modules.map(m => `<div class="mod-dot"><div class="dot ${completed.has(m.id) ? 'done' : ''}"></div><span>${m.title.split(' ')[0]} ${m.title.split(' ')[1] || ''}</span></div>`).join('');
+  const pct = (completed.size / modules.length) * 100;
+  document.getElementById('progress-fill').style.width = pct + '%';
+  document.querySelector('.progress-title').textContent = `Seu progresso — ${completed.size} de ${modules.length} módulos concluídos`;
+}
+
+function renderInspo() {
+  document.getElementById('inspo-grid').innerHTML = inspoApps.map(a => `
+    <div class="inspo-card" style="--card-accent:${a.color}">
+      <div class="inspo-top">
+        <div class="inspo-logo" style="background:${a.color}22">${a.logo}</div>
+        <div><div class="inspo-name">${a.name}</div><span class="inspo-tag">${a.tag}</span></div>
+      </div>
+      <div class="inspo-desc">${a.desc}</div>
+      <div class="inspo-prompt">${a.prompt}</div>
+    </div>`).join('');
+}
+
+function openModule(id) {
+  currentModule = modules.find(m => m.id === id);
+  const m = currentModule;
+  const c = m.content;
+  quizAnswered = false;
+  quizCorrect = false;
+
+  document.getElementById('modal-icon').textContent = m.icon;
+  document.getElementById('modal-tag').textContent = c.tag;
+  document.getElementById('modal-title').textContent = m.title;
+  document.getElementById('modal-sub').textContent = c.sub;
+  document.getElementById('modal-xp').innerHTML = `+${m.xp} XP ao concluir`;
+  document.getElementById('complete-btn').disabled = completed.has(m.id);
+  document.getElementById('complete-btn').textContent = completed.has(m.id) ? '✅ Módulo já concluído!' : '✅ Concluir Módulo';
+
+  let body = '';
+  c.lessons.forEach(l => { body += `<div class="lesson-block"><h3>${l.heading}</h3><p>${l.text}</p></div>`; });
+
+  if (c.prompt) {
+    body += `<div class="prompt-box"><div class="label">${c.prompt.label}</div>${escHtml(c.prompt.text)}<button class="copy-btn" onclick="copyText(\`${c.prompt.text.replace(/`/g,'\\`')}\`)">Copiar</button></div>`;
+  }
+  if (c.prompts) {
+    c.prompts.forEach(p => { body += `<div class="prompt-box" style="border-color:${p.color}44"><div class="label" style="color:${p.color}">${p.label}</div>${escHtml(p.text)}<button class="copy-btn" onclick="copyText(\`${p.text.replace(/`/g,'\\`')}\`)">Copiar</button></div>`; });
+  }
+  if (c.tip) { body += `<div class="tip-box">💡 ${c.tip}</div>`; }
+  if (c.apps) {
+    body += `<div style="margin:16px 0 8px;font-size:14px;font-weight:700;color:var(--accent3)">📱 Ideias para você criar:</div>`;
+    body += `<div class="app-grid">` + c.apps.map(a => `<div class="app-card"><div class="app-emoji">${a.emoji}</div><h4>${a.name}</h4><p>${a.desc}</p></div>`).join('') + `</div>`;
+  }
+
+  const q = c.quiz;
+  body += `<div class="quiz-section"><div class="quiz-q">🧠 Teste rápido: ${q.q}</div><div class="quiz-options">${q.opts.map((opt, i) => `<button class="quiz-opt" id="qopt${i}" onclick="answerQuiz(${i}, ${q.correct})">${String.fromCharCode(65+i)}) ${opt}</button>`).join('')}</div></div>`;
+
+  document.getElementById('modal-body').innerHTML = body;
+  document.getElementById('modal-overlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function answerQuiz(chosen, correct) {
+  if (quizAnswered) return;
+  quizAnswered = true;
+  quizCorrect = chosen === correct;
+  for (let i = 0; i < 4; i++) {
+    const el = document.getElementById('qopt' + i);
+    if (!el) continue;
+    el.disabled = true;
+    if (i === correct) el.classList.add('correct');
+    else if (i === chosen && !quizCorrect) el.classList.add('wrong');
+  }
+  showToast(quizCorrect ? '🎉 Resposta correta! Você pode concluir o módulo.' : '❌ Ops! Mas você já pode concluir e continuar.');
+}
+
+function completeModule() {
+  if (!currentModule || completed.has(currentModule.id)) return;
+  completed.add(currentModule.id);
+  updateXP(currentModule.xp);
+  renderModules();
+  renderDots();
+  document.getElementById('complete-btn').disabled = true;
+  document.getElementById('complete-btn').textContent = '✅ Módulo já concluído!';
+  showToast(`⭐ +${currentModule.xp} XP! Módulo "${currentModule.title}" concluído!`);
+  if (completed.size === modules.length) setTimeout(() => showToast('🏆 Parabéns! Você completou toda a trilha!'), 1500);
+}
+
+function closeModal() {
+  document.getElementById('modal-overlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+function handleOverlayClick(e) {
+  if (e.target === document.getElementById('modal-overlay')) closeModal();
+}
+
+function updateXP(add) {
+  xp += add;
+  document.getElementById('xp-display').textContent = xp;
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.innerHTML = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 3200);
+}
+
+function copyText(text) {
+  navigator.clipboard.writeText(text).then(() => showToast('📋 Prompt copiado! Cole no claude.ai'));
+}
+
+function escHtml(str) {
+  return str.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/\n/g,'<br>');
+}
+
+function scrollToModules() {
+  document.getElementById('modules').scrollIntoView({ behavior: 'smooth' });
+}
+
+init();
+</script>
+</body>
+</html>
